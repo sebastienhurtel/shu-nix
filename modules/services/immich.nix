@@ -71,7 +71,10 @@ in
         networking.useHostResolvConf = false;
         services = {
           resolved.enable = true;
-          postgresql.enable = true;
+          postgresql = {
+            enable = true;
+            settings.huge_pages = "off";
+          };
           immich = {
             enable = true;
             package = pkgs.unstable.immich;
