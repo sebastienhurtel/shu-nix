@@ -24,6 +24,7 @@
       availableKernelModules = [
         "nvme"
         "xhci_pci"
+        "thunderbolt" # test: external screen via TB dock at LUKS prompt (systemd stage 1)
         "usb_storage"
         "sd_mod"
         "rtsx_pci_sdmmc"
