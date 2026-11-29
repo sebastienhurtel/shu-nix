@@ -76,6 +76,11 @@ in
 
           RUNTIME_PM_ON_AC = "auto";
 
+          # Keep codec power-saving, but don't put the HDA controller (c4:00.6)
+          # into D3: it immediately raises a PME, flooding the log with
+          # "pcieport 0000:00:08.1: PME: Spurious native interrupt!"
+          SOUND_POWER_SAVE_CONTROLLER = "N";
+
           START_CHARGE_THRESH_BAT0 = 50;
           STOP_CHARGE_THRESH_BAT0 = 80;
 
