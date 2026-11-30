@@ -51,6 +51,30 @@
     };
   };
 
+  systemd.services.cs35l41-resume-fix = {
+    description = "Rebind CS35L41 speaker amp after resume";
+    wantedBy = [
+      "suspend.target"
+      "hibernate.target"
+      "hybrid-sleep.target"
+      "suspend-then-hibernate.target"
+    ];
+    after = [
+      "suspend.target"
+      "hibernate.target"
+      "hybrid-sleep.target"
+      "suspend-then-hibernate.target"
+    ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      drv=/sys/bus/i2c/drivers/cs35l41-hda
+      amp=i2c-CSC3551:00-cs35l41-hda.1
+      if [ -e "$drv/$amp" ]; then echo "$amp" > "$drv/unbind"; fi
+      sleep 1
+      echo "$amp" > "$drv/bind"
+    '';
+  };
+
   fileSystems = {
     "/" = {
       device = "/dev/mapper/vgnixos-root";
