@@ -212,7 +212,8 @@ in
           monitor = [
             {
               output = "eDP-1";
-              mode = "1920x1200@60";
+              # native mode of whatever panel the host has
+              mode = "preferred";
               position = "0x0";
               scale = 1;
             }
@@ -326,12 +327,12 @@ in
               disable_autoreload = true;
               disable_hyprland_logo = true;
               focus_on_activate = true;
-              layers_hog_keyboard_focus = true;
               middle_click_paste = false;
             };
 
+            layers.layers_hog_keyboard_focus = true;
+
             master = {
-              special_scale_factor = 1.0;
               mfact = 0.54;
             };
 
