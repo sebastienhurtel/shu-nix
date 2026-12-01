@@ -9,7 +9,8 @@ let
   cfg = config.shu.dm;
   hyprland = config.programs.hyprland.package;
   clamshell = lib.getExe pkgs.clamshell;
-  monitorRules = config.home-manager.users.${username}.wayland.windowManager.hyprland.settings.monitor;
+  monitorRules =
+    config.home-manager.users.${username}.wayland.windowManager.hyprland.settings.monitor;
   greeterConfig = pkgs.writeText "greetd-hyprland.conf" ''
     ${lib.concatMapStrings (rule: "monitor = ${rule}\n") monitorRules}
     bindl = , switch:off:Lid Switch, exec, ${clamshell} open
@@ -24,7 +25,6 @@ let
 
   dmConfigs = {
     gdm = {
-      libinput.enable = true;
       xserver = {
         enable = true;
         displayManager.gdm = {
@@ -32,36 +32,36 @@ let
           wayland = true;
         };
       };
-      dbus.enable = true;
     };
 
     greetd = {
-      libinput.enable = true;
-      greetd = {
-        enable = true;
-        restart = true;
-        greeterManagesPlymouth = true;
-        settings.default_session.command = lib.mkIf config.shu.hyprland.enable "${pkgs.dbus}/bin/dbus-run-session ${hyprland}/bin/start-hyprland -- --config ${greeterConfig}";
-      };
+      enable = true;
+      restart = true;
+      greeterManagesPlymouth = true;
+      settings.default_session.command = lib.mkIf config.shu.hyprland.enable "${pkgs.dbus}/bin/dbus-run-session ${hyprland}/bin/start-hyprland -- --config ${greeterConfig}";
+    };
+
+    noctalia-greeter = {
+      enable = true;
     };
   };
 in
 {
   options.shu.dm = {
     enable = lib.mkEnableOption "Enable shu dm";
-    dm =
+    manager =
       with lib;
       mkOption {
         type = types.enum [
           "greetd"
           "gdm"
+          "noctalia-greeter"
         ];
         default = "gdm";
       };
   };
   config = lib.mkIf cfg.enable {
-    services = dmConfigs.${cfg.dm};
-    programs.regreet.enable = cfg.dm == "greetd";
-    security.pam.services.greetd.fprintAuth = lib.mkIf (cfg.dm == "greetd") false;
+    services.displayManager.${cfg.manager} = dmConfigs.${cfg.manager};
+    security.pam.services.greetd.fprintAuth = false;
   };
 }
