@@ -22,7 +22,7 @@ in
   };
   config = lib.mkIf cfg.enable {
     shu.dm = {
-      enable = true;
+      enable = false;
       dm = if cfg.manager == "gnome" then "gdm" else "greetd";
     };
     shu.gnome.enable = cfg.manager == "gnome";

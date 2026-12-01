@@ -55,6 +55,7 @@ in
           light = "Papirus";
         };
         targets.emacs.enable = false;
+        targets.noctalia.enable = false;
       };
     };
   };

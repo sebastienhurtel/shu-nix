@@ -16,10 +16,7 @@
       efi.canTouchEfiVariables = true;
     };
     initrd = {
-      luks.devices.luksroot = {
-        device = "/dev/disk/by-uuid/46e63b6c-fcb1-49e9-b5e8-e865d1a300b0";
-        preLVM = true;
-      };
+      luks.devices.luksroot.device = "/dev/disk/by-uuid/46e63b6c-fcb1-49e9-b5e8-e865d1a300b0";
       kernelModules = [ "dm-snapshot" ];
       availableKernelModules = [
         "nvme"
