@@ -32,8 +32,8 @@ in
       ntfs3g
     ];
 
+    shu.dm.enable = false;
     shu.services = {
-      dm.enable = false;
       caddy.tailnetAddresses = {
         A = "100.64.0.3";
         AAAA = "fd7a:115c:a1e0::3";
