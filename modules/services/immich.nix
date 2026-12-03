@@ -74,6 +74,7 @@ in
           postgresql = {
             enable = true;
             settings.huge_pages = "off";
+            package = pkgs.postgresql_17;
           };
           immich = {
             enable = true;
