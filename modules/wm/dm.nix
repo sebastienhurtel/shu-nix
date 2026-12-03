@@ -25,13 +25,8 @@ let
 
   dmConfigs = {
     gdm = {
-      xserver = {
-        enable = true;
-        displayManager.gdm = {
-          enable = true;
-          wayland = true;
-        };
-      };
+      enable = true;
+      wayland = true;
     };
 
     greetd = {
