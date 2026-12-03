@@ -68,17 +68,7 @@ in
           CPU_SCALING_GOVERNOR_ON_AC = "performance";
           CPU_SCALING_GOVERNOR_ON_BAT = "powersave";
 
-          RADEON_DPM_STATE_ON_AC = "performance";
-          RADEON_DPM_STATE_ON_BAT = "battery";
-
-          RADEON_DPM_PERF_LEVEL_ON_AC = "auto";
-          RADEON_DPM_PERF_LEVEL_ON_BAT = "auto";
-
           RUNTIME_PM_ON_AC = "auto";
-
-          #Optional helps save long term battery health
-          START_CHARGE_THRESH_BAT0 = 50; # bellow it starts to charge
-          STOP_CHARGE_THRESH_BAT0 = 80; # above it stops charging
         };
       };
       flatpak.enable = true;
