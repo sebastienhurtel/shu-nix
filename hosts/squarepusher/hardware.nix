@@ -65,10 +65,13 @@
     serviceConfig.Type = "oneshot";
     script = ''
       drv=/sys/bus/i2c/drivers/cs35l41-hda
-      amp=i2c-CSC3551:00-cs35l41-hda.1
-      if [ -e "$drv/$amp" ]; then echo "$amp" > "$drv/unbind"; fi
+      for amp in i2c-CSC3551:00-cs35l41-hda.0 i2c-CSC3551:00-cs35l41-hda.1; do
+        if [ -e "$drv/$amp" ]; then echo "$amp" > "$drv/unbind"; fi
+      done
       sleep 1
-      echo "$amp" > "$drv/bind"
+      for amp in i2c-CSC3551:00-cs35l41-hda.0 i2c-CSC3551:00-cs35l41-hda.1; do
+        echo "$amp" > "$drv/bind"
+      done
     '';
   };
 
