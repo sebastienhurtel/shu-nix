@@ -1,10 +1,10 @@
 {
   fetchFromGitHub,
   lib,
-  python3Packages,
+  python313Packages,
   ...
 }:
-python3Packages.buildPythonPackage rec {
+python313Packages.buildPythonPackage rec {
   pname = "pyang";
   version = "2.7.1";
   pyproject = true;
@@ -17,7 +17,7 @@ python3Packages.buildPythonPackage rec {
   };
   # setuptools is not needed if version > 2.6.1
   propagatedBuildInputs =
-    with python3Packages;
+    with python313Packages;
     if lib.versionOlder version "2.6.1" then
       [ lxml ]
     else
