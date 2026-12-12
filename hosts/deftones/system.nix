@@ -32,17 +32,19 @@ in
       ntfs3g
     ];
 
-    shu.dm.enable = false;
-    shu.services = {
-      caddy.tailnetAddresses = {
-        A = "100.64.0.3";
-        AAAA = "fd7a:115c:a1e0::3";
+    shu = {
+      dm.enable = false;
+      services = {
+        caddy.tailnetAddresses = {
+          A = "100.64.0.3";
+          AAAA = "fd7a:115c:a1e0::3";
+        };
+        immich.enable = true;
+        plex.enable = true;
+        nfs.enable = true;
+        unbound.enable = true;
+        media.enable = true;
       };
-      immich.enable = true;
-      plex.enable = true;
-      nfs.enable = true;
-      unbound.enable = true;
-      media.enable = true;
     };
 
     services = {
