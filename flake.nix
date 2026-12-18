@@ -39,6 +39,12 @@
     # };
 
     nix-bwrapper.url = "github:Naxdy/nix-bwrapper";
+
+    nixvirt = {
+      # FlakeHub serves tagged releases; GitHub master is frequently broken
+      url = "https://flakehub.com/f/AshleyYakeley/NixVirt/*.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   nixConfig = {
     extra-substituters = [ "https://noctalia.cachix.org" ];
@@ -76,6 +82,7 @@
           nixos-hardware
           stylix
           noctalia
+          nixvirt
           ;
       };
 

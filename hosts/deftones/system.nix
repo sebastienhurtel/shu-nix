@@ -104,6 +104,17 @@ in
           runAsRoot = true;
         };
       };
+      # Declarative libvirt objects (NixVirt). Any domain on qemu:///system
+      # not listed here is undefined on activation.
+      libvirt = {
+        enable = true;
+        connections."qemu:///system".domains = [
+          {
+            definition = ./win10.xml;
+            active = true;
+          }
+        ];
+      };
     };
     users.extraUsers.${username}.extraGroups = [ "libvirtd" ];
   };

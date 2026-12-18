@@ -1,6 +1,7 @@
-{ username, ... }:
+{ username, nixvirt, ... }:
 {
   imports = [
+    nixvirt.nixosModules.default
     ./hardware.nix
     ./system.nix
   ];
