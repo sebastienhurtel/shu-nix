@@ -70,7 +70,7 @@ in
         ];
         extraOptions = [
           "--network=host"
-          "--cpuset-cpus=12-15"
+          "--cpuset-cpus=0-1,8-9"
         ];
       };
     };

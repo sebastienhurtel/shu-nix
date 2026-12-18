@@ -30,7 +30,7 @@ in
           "${volumePath}/data/opt/unbound/etc/unbound/a-records.conf:/opt/unbound/etc/unbound/a-records.conf:ro"
         ];
         extraOptions = [
-          "--cpuset-cpus=12-15"
+          "--cpuset-cpus=0-1,8-9"
         ];
       };
     };

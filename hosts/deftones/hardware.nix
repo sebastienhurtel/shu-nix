@@ -26,16 +26,11 @@
       ];
       kernelModules = [ "dm-snapshot" ];
     };
-    # Enable kvm nested configuration
-    # extraModprobeConfig = "options kvm_amd nested=1";
-    # Virtualization related
-    ## Enable AMD iommu and hudge pages
     kernelParams = [
       "amd_iommu=on"
       "hugepagesz=2048k"
       "hugepages=12288"
     ];
-    ## load kernel modules for PCI passthrough
     kernelModules = [
       "kvm-amd"
       "vfio_virqfd"

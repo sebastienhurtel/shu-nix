@@ -56,7 +56,7 @@ in
         "d /var/lib/tailscale-media 0700 root root -"
         "d /data/downloads 2775 ${toString config.ids.uids.transmission} ${toString config.ids.gids.users} -"
       ];
-      services."container@media".serviceConfig.AllowedCPUs = "12-15";
+      services."container@media".serviceConfig.AllowedCPUs = "0-1,8-9";
     };
 
     containers.media = {

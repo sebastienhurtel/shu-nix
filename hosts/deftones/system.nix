@@ -81,7 +81,14 @@ in
       };
     };
 
-    systemd.services.syncthing.environment.STNODEFAULTFOLDER = "true";
+    systemd.services = {
+      syncthing = {
+        environment.STNODEFAULTFOLDER = "true";
+        serviceConfig.AllowedCPUs = "0-1,8-9";
+      };
+      "container@immich".serviceConfig.AllowedCPUs = "0-1,8-9";
+      "container@caddy".serviceConfig.AllowedCPUs = "0-1,8-9";
+    };
 
     users.users.${username} = {
       openssh.authorizedKeys.keys = [
